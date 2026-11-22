@@ -19,6 +19,7 @@
   --c-coracao: #C2475A; --c-coracao-soft: #FBE7EA;
   --c-idoso: #8A6A2E; --c-idoso-soft: #F6EFDF;
   --c-alta: #5B5FC7; --c-alta-soft: #E9EAFA;
+  --c-bebe: #B4508A; --c-bebe-soft: #F8E6F0;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -70,7 +71,10 @@ p { margin: 0; max-width: 64ch; }
 .cond.coracao { --c: var(--c-coracao); --cs: var(--c-coracao-soft); }
 .cond.idoso { --c: var(--c-idoso); --cs: var(--c-idoso-soft); }
 .cond.alta { --c: var(--c-alta); --cs: var(--c-alta-soft); }
-.cond.familia { --c: var(--roxo); --cs: var(--roxo-soft); }
+.cond.bebe { --c: var(--c-bebe); --cs: var(--c-bebe-soft); }
+.cond.breve .st { background: var(--ouro); color: var(--ouro-ink); }
+.publico li.todo { grid-column: 1 / -1; }
+.cond.familia { --c: var(--roxo); --cs: var(--roxo-soft); grid-column: 1 / -1; }
 @media (max-width: 860px) { .conds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px) { .conds { grid-template-columns: 1fr; } }
 .avise { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; background: var(--roxo-soft); border-radius: 20px; padding: 18px 20px; }
@@ -138,11 +142,12 @@ footer b { color: #fff; }
       <p class="t">Para quem convive com</p>
       <ul>
         <li><i>🫁</i>Asma</li>
+        <li><i>👶</i>Prematuro com oxigênio</li>
         <li><i>🌿</i>DPOC</li>
         <li><i>❤️</i>Doenças do coração</li>
         <li><i>🚶</i>Falta de fôlego na idade</li>
         <li><i>🏥</i>Recuperação pós-internação</li>
-        <li><i>👨‍👩‍👧</i>E para a família</li>
+        <li class="todo"><i>👨‍👩‍👧</i>E para a família</li>
       </ul>
       <p class="muted" style="font-size:.9rem">Crianças, adultos e idosos, sempre junto com a sua equipe de saúde.</p>
     </div>
@@ -155,6 +160,7 @@ footer b { color: #fff; }
     <h2>Escolha o cuidado que faz parte da sua rotina.</h2>
     <div class="conds">
       <a class="cond asma ja" href="#disponivel"><span class="ic">🫁</span><h3>Asma infantil</h3><p>Para a família da criança de 4 a 12 anos acompanhar a asma em casa, com app e materiais para imprimir.</p><span class="st">Disponível agora</span></a>
+      <div class="cond bebe breve"><span class="ic">👶</span><h3>Prematuro com oxigênio</h3><p>Para a família do bebê que nasceu antes do tempo e foi para casa usando oxigênio.</p><span class="st">Em breve</span></div>
       <a class="cond dpoc ja" href="#dpoc"><span class="ic">🌿</span><h3>DPOC e oxigênio em casa</h3><p>Guias e diários para quem vive com DPOC ou usa oxigênio em casa, e para a família.</p><span class="st">Disponível agora</span></a>
       <div class="cond coracao"><span class="ic">❤️</span><h3>Coração</h3><p>Para quem tem doença do coração voltar a se movimentar com segurança, como a equipe orientou.</p><span class="st">Em preparação</span></div>
       <div class="cond idoso"><span class="ic">🚶</span><h3>Fôlego na maturidade</h3><p>Para idosos que querem caminhar, subir escadas e fazer as coisas do dia com mais fôlego.</p><span class="st">Em preparação</span></div>
