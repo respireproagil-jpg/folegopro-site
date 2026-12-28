@@ -11,15 +11,26 @@
     var u = new URL(a.href); utm.forEach(function (v, k) { u.searchParams.set(k, v); }); a.href = u.href;
   });
 
+  if (/asmakidspro/.test(location.pathname)) return; // o endereço já diz a doença da criança: aqui não há pixel nem aviso
+
+  // O pixel envia o endereço da página: tira a UTM e a âncora (#dpoc), deixa só o fbclid
+  function limpar() {
+    var c = new URLSearchParams(location.search).get("fbclid"), alvo = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (alvo) alvo.scrollIntoView();
+    history.replaceState(null, "", location.pathname + (c ? "?fbclid=" + encodeURIComponent(c) : ""));
+  }
   function ligar() {
     if (window.fbq) return;
+    limpar();
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq("set", "autoConfig", false, ID); // sem coleta automática de botões e textos da página
     fbq("init", ID);
     fbq("track", "PageView");
   }
   document.addEventListener("click", function (e) {
-    if (window.fbq && e.target.closest && e.target.closest('a[href*="pay.kiwify.com.br"]')) fbq("track", "InitiateCheckout");
+    if (!window.fbq || !e.target.closest || !e.target.closest('a[href*="pay.kiwify.com.br"]')) return;
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    fbq("track", "InitiateCheckout");
   });
 
   function perguntar() {
