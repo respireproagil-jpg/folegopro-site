@@ -1,5 +1,5 @@
 // Pixel da Meta "FôlegoPRO" (conta respire.pro). Loja de saúde: só carrega depois do "Aceitar"
-// e nunca envia nome de produto nem de doença. Também leva a UTM do anúncio até a Kiwify.
+// e só envia a visita (a Meta bloqueia InitiateCheckout na categoria de saúde), sem produto nem doença. Também leva a UTM do anúncio até a Kiwify.
 (function () {
   var ID = "30084860431138691", CHAVE = "folego-cookies";
   var ler = function () { try { return localStorage.getItem(CHAVE); } catch (e) { return null; } };
@@ -27,11 +27,6 @@
     fbq("init", ID);
     fbq("track", "PageView");
   }
-  document.addEventListener("click", function (e) {
-    if (!window.fbq || !e.target.closest || !e.target.closest('a[href*="pay.kiwify.com.br"]')) return;
-    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-    fbq("track", "InitiateCheckout");
-  });
 
   function perguntar() {
     if (document.getElementById("cookies")) return;
@@ -39,7 +34,7 @@
     d.id = "cookies"; d.setAttribute("role", "region"); d.setAttribute("aria-label", "Aviso de privacidade");
     d.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99;max-width:560px;margin:auto;background:#fff;color:#2a2150;border:1px solid #cfc8ea;border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(42,33,80,.25);font-size:16px;line-height:1.45";
     var b = "font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;cursor:pointer;border:2px solid #4b3a9b;background:#fff;color:#4b3a9b";
-    d.innerHTML = '<p style="margin:0 0 10px">Podemos usar o Pixel da Meta (Facebook e Instagram) para saber se os nossos anúncios funcionam? Ele informa à Meta que você visitou esta loja e se clicou em comprar. A loja funciona igual se você recusar.</p>' +
+    d.innerHTML = '<p style="margin:0 0 10px">Podemos usar o Pixel da Meta (Facebook e Instagram) para saber se os nossos anúncios funcionam? Ele informa à Meta que você visitou esta loja. A loja funciona igual se você recusar.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" data-v="sim" style="' + b + '">Aceitar</button><button type="button" data-v="nao" style="' + b + '">Recusar</button></div>';
     d.addEventListener("click", function (e) {
       var v = e.target.dataset.v; if (!v) return;
