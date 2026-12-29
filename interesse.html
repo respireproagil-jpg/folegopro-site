@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qual material combina com você? | FôlegoPRO</title>
+<meta name="description" content="Responda a poucas perguntas e veja qual material da FôlegoPRO combina com o seu dia a dia ou com o de quem você cuida.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Uma pergunta por tela, letra grande e botões largos: muita gente aqui tem mais de 60 anos e responde pelo celular.
+   Sem pixel da Meta de propósito: as respostas falam de saúde. */
+:root { color-scheme: light; --page:#FAF9FC; --ink:#1F1B2E; --muted:#5B5770; --line:#D5CFE5; --surface:#fff; --roxo:#443A69; --roxo-soft:#EEEBF6; --ouro:#FFCF70; --ouro-deep:#E0A23A; --ouro-ink:#45330A; --verm:#A3263B; --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); font: 19px/1.5 var(--body); }
+a { color: var(--roxo); }
+h1, h2 { font-family: var(--display); font-weight: 800; color: var(--roxo); line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); } h2 { font-size: 1.4rem; }
+h1:focus { outline: none; }
+p { margin: 0; }
+.topo { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px max(16px, env(safe-area-inset-left, 0px)); }
+.marca { display: inline-flex; align-items: center; gap: 10px; font: 800 1.35rem var(--display); color: var(--roxo); text-decoration: none; min-height: 44px; }
+.marca b { color: #9A6510; } .marca svg { width: 36px; height: 36px; }
+main { width: 100%; max-width: 680px; margin: 0 auto; padding: 24px 16px 48px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+#tela { display: flex; flex-direction: column; gap: 20px; }
+.passo { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--muted); font-size: 1rem; font-weight: 600; }
+.passo .trilho { flex: 1; height: 8px; border-radius: 9px; background: var(--roxo-soft); overflow: hidden; }
+.passo .trilho i { display: block; height: 100%; background: var(--ouro-deep); border-radius: 9px; transition: width .25s; }
+.volta { font: 600 1rem var(--body); color: var(--roxo); background: none; border: 0; min-height: 44px; padding: 0 8px 0 0; cursor: pointer; text-decoration: underline; }
+.ajuda { color: var(--muted); }
+.ops { display: flex; flex-direction: column; gap: 12px; }
+.op { font: 600 1.1rem/1.3 var(--body); color: var(--ink); text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 16px; min-height: 64px; padding: 14px 18px; cursor: pointer; }
+.op:hover, .op[aria-pressed=true] { border-color: var(--roxo); background: var(--roxo-soft); }
+.btn { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 60px; padding: 10px 20px; border: 0; border-radius: 16px; background: var(--ouro); color: var(--ouro-ink); font: 800 1.2rem var(--display); text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 var(--ouro-deep); }
+.btn.sec { background: var(--roxo-soft); color: var(--roxo); box-shadow: none; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.link { font: 600 1rem var(--body); background: none; border: 0; color: var(--roxo); text-decoration: underline; min-height: 48px; cursor: pointer; }
+:focus-visible { outline: 3px solid #1E8FA3; outline-offset: 3px; }
+form { display: flex; flex-direction: column; gap: 16px; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.campo input { font: 400 1.1rem var(--body); color: var(--ink); min-height: 56px; border: 2px solid #8E87A6; border-radius: 14px; background: #fff; padding: 10px 14px; width: 100%; }
+.campo input[aria-invalid=true] { border-color: var(--verm); }
+.ok { display: flex; gap: 12px; align-items: flex-start; font-size: 1rem; line-height: 1.45; cursor: pointer; padding: 6px 0; }
+.ok input { width: 28px; height: 28px; flex: none; margin: 0; accent-color: var(--roxo); }
+.erro { color: var(--verm); font-weight: 600; }
+.priv { font-size: .95rem; color: var(--muted); }
+.prod { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; display: grid; grid-template-columns: 200px 1fr; gap: 18px; align-items: center; }
+.prod img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 14px; display: block; }
+.prod div { display: flex; flex-direction: column; gap: 10px; }
+.preco { font: 800 1.5rem var(--display); color: var(--roxo); }
+.prod.mini { grid-template-columns: 96px 1fr; padding: 12px; } .prod.mini h2 { font-size: 1.1rem; } .prod.mini p { font-size: 1rem; } .prod.mini div { gap: 4px; }
+.prod.mini a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.alerta { background: var(--verm); color: #fff; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.alerta h1 { color: #fff; } .alerta .btn { box-shadow: none; }
+.nota { background: var(--roxo-soft); border-radius: 16px; padding: 14px 18px; font-size: 1rem; }
+footer { background: #2B2440; color: #CFC9E6; font-size: .95rem; padding: 20px 16px max(20px, env(safe-area-inset-bottom, 0px)); }
+footer p { max-width: 648px; margin: 0 auto; }
+@media (max-width: 520px) { .prod:not(.mini) { grid-template-columns: 1fr; } .prod:not(.mini) img { max-width: 240px; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="topo"><a class="marca" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#443A69"/><path d="M9 16h14a4 4 0 1 0-4-4" stroke="#FFCF70" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 22h20a4 4 0 1 1-4 4" stroke="#7FD3E0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 28h8" stroke="#FF9C8E" stroke-width="3" stroke-linecap="round"/></svg><span>Fôlego<b>PRO</b></span></a></header>
+<main>
+  <div class="passo" id="passo" hidden><button class="volta" id="volta" type="button">Voltar</button><span class="trilho"><i id="barra"></i></span><span id="conta"></span></div>
+  <div id="tela"><noscript>Para responder, ative o JavaScript do navegador ou fale com a gente pelo WhatsApp: (42) 9 9964-7090.</noscript></div>
+  <form id="contato" novalidate hidden>
+    <h1 tabindex="-1">Sua sugestão está pronta. Para onde podemos mandar notícias?</h1>
+    <label class="campo" for="nome">Seu nome<input id="nome" autocomplete="name"></label>
+    <label class="campo" for="wpp">WhatsApp com DDD<input id="wpp" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000"></label>
+    <label class="campo" for="email">E-mail<input id="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"></label>
+    <label class="ok" for="ok"><input type="checkbox" id="ok"><span>Aceito receber mensagens da FôlegoPRO, da RespirePRO, por WhatsApp e e-mail. Posso sair quando quiser.</span></label>
+    <label class="ok" for="oksaude"><input type="checkbox" id="oksaude"><span>Autorizo guardar as minhas respostas, que falam de saúde, para que as fisioterapeutas me indiquem materiais. <b>Opcional.</b></span></label>
+    <p class="erro" id="erro" role="alert" hidden></p>
+    <button class="btn" id="enviar" type="submit">Ver a minha sugestão</button>
+    <button class="link" id="pular" type="button">Ver sem deixar o meu contato</button>
+    <p class="priv">Só a equipe da RespirePRO vê os seus dados. Não vendemos nem repassamos. Para apagar, escreva para (42) 9 9964-7090 ou respireproagil@gmail.com.</p>
+  </form>
+</main>
+<footer><p>Material educativo da RespirePRO. Não faz diagnóstico, não muda remédios e não substitui a consulta. Em emergência, ligue 192 (SAMU).</p></footer>
+<script>
+{
+  "use strict";
+  // Mesmo lugar dos outros leads da RespirePRO: tabela leads do Supabase, pela função lead_registrar.
+  const SUPA = "https://hayxujdfcjlzjaeeajwp.supabase.co";
+  const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhheXh1amRmY2psemphZWVhandwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5NDA5MzQsImV4cCI6MjEwOTUxNjkzNH0.eerYfkcMfzvgNGlvF4jLMS2B-b0KzIuLTACCtKhE2gc";
+  const ZAP = "https://wa.me/554299647090?text=";
+
+  // PREÇOS E LINKS: ao mudar um preço em index.html, mude aqui também.
+  const P = {
+    "liYL8uq": {"n": "Meu filho tem asma, e agora?", "d": "Guia para os pais, em linguagem simples, com 16 páginas.", "v": "R$ 37", "img": "img/capa-guia-pais.jpg"},
+    "NlFapzo": {"n": "Rotina da asma controlada", "d": "Planner com os 4 cuidados, a semana e o checklist do mês.", "v": "R$ 17", "img": "img/capa-rotina-asma.jpg"},
+    "0OJOoQK": {"n": "Agenda da Asma 2027", "d": "Consultas, fisioterapia, vacinas e o remédio de cada dia.", "v": "R$ 19", "img": "img/capa-agenda-2027.jpg"},
+    "OrNU31a": {"n": "Os pulmõezinhos e a máscara mágica", "d": "Livrinho para ler com a criança sobre o espaçador.", "v": "R$ 27", "img": "img/capa-livrinho.jpg"},
+    "pS6Gud9": {"n": "Oxigênio em casa para o bebê prematuro", "d": "O equipamento, o oxímetro, fogo e fumaça, sono seguro, banho, colo e mamadas, consultas e quando ligar 192. 17 páginas.", "v": "R$ 37", "img": "img/capa-oxigenio-em-casa-bebe-prematuro.jpg"},
+    "9blUeG5": {"n": "O oxímetro e os sinais de alerta do bebê", "d": "Ler o número sem susto, contar a respiração e os batimentos e saber quando ligar para a equipe ou para o 192.", "v": "R$ 19,90", "img": "img/capa-oximetro-e-sinais-de-alerta.jpg"},
+    "sBnFBJe": {"n": "Cateter, cilindro e concentrador no dia a dia", "d": "Fixar o cateter, cuidar do nariz e da pele, o cilindro, o concentrador e o plano para a falta de luz.", "v": "R$ 19,90", "img": "img/capa-cateter-cilindro-e-concentrador.jpg"},
+    "XKozgZ5": {"n": "Brincar e se desenvolver com o oxigênio", "d": "Idade corrigida, barriga para baixo acordado e brincadeiras para cada fase.", "v": "R$ 19,90", "img": "img/capa-brincar-e-se-desenvolver.jpg"},
+    "9Ges1bq": {"n": "Diário do bebê com oxigênio: 30 dias", "d": "Oxigênio, saturação, mamadas, sono e peso, com resumo do mês para a equipe.", "v": "R$ 14,90", "img": "img/capa-diario-do-bebe-com-oxigenio-30-dias.jpg"},
+    "PL7LnNi": {"n": "Para quem ajuda a cuidar do bebê", "d": "Para avós, babás e amigos: visitas, colo com o cateter, sono seguro e quando ligar 192.", "v": "R$ 14,90", "img": "img/capa-para-quem-ajuda-a-cuidar.jpg"},
+    "347imgm": {"n": "Vivendo bem com a DPOC", "d": "Reabilitação, exercícios, respiração, o que fazer na crise e como cuidar do corpo e da mente. 17 páginas.", "v": "R$ 29,90", "img": "img/capa-vivendo-bem-com-a-dpoc.jpg"},
+    "G1pxyGb": {"n": "Faltou o ar: o que fazer na hora", "d": "Posições que aliviam, respiração com lábios semicerrados, sinais de emergência e cartaz para a geladeira.", "v": "R$ 14,90", "img": "img/capa-faltou-o-ar-dpoc.jpg"},
+    "uQmMuZQ": {"n": "Plano de ação da DPOC", "d": "Semáforo para a geladeira, cartão de bolso e tabela de remédios, para preencher com a equipe.", "v": "R$ 14,90", "img": "img/capa-plano-acao-dpoc.jpg"},
+    "2qKPpog": {"n": "Diário do fôlego: 30 dias", "d": "Falta de ar, caminhada, exercícios e sintomas, com resumo para levar à consulta.", "v": "R$ 9,90", "img": "img/capa-diario-30-dias-dpoc.jpg"},
+    "LysAian": {"n": "Oxigênio em casa", "d": "Concentrador, cilindro, cânula, oxímetro, segurança contra fogo, viagens e como pedir pelo SUS. 18 páginas.", "v": "R$ 39,90", "img": "img/capa-oxigenio-em-casa.jpg"},
+    "K7790l3": {"n": "Diário do oxigênio: 30 dias", "d": "Horas de uso, fluxo, saturação e como você está, com resumo para a consulta.", "v": "R$ 9,90", "img": "img/capa-diario-oxigenio-30-dias.jpg"},
+    "y8xf4Cv": {"n": "Viajar com oxigênio", "d": "Passeios, consultas e avião, quanto o oxigênio dura e checklist da mala.", "v": "R$ 12,90", "img": "img/capa-o2-viagem.jpg"},
+    "iH3RNc9": {"n": "Oxigênio pelo SUS", "d": "Como pedir o oxigênio pelo SUS, com a receita para preencher.", "v": "R$ 12,90", "img": "img/capa-o2-sus.jpg"},
+    "fUZvYZl": {"n": "Oxigênio sem risco de fogo", "d": "O que nunca fazer perto do oxigênio e dicas para o cuidador.", "v": "R$ 9,90", "img": "img/capa-o2-seguranca.jpg"},
+    "UkmeHqc": {"n": "Oxímetro sem erro", "d": "Como medir certo, o que atrapalha a leitura e tabela para anotar.", "v": "R$ 9,90", "img": "img/capa-o2-oximetro.jpg"},
+    "n4OgUni": {"n": "Cânula, limpeza e manutenção", "d": "Cuidados com a cânula e o nariz, limpeza do equipamento e tabela de trocas.", "v": "R$ 9,90", "img": "img/capa-o2-cuidados.jpg"},
+    "Kjon6rH": {"n": "Exercício com segurança", "d": "Reabilitação cardiorrespiratória, intensidade certa com a Borg e o teste da fala, aeróbio, força e metas. 14 páginas.", "v": "R$ 37", "img": "img/capa-exercicio-com-seguranca.jpg"},
+    "DvZ2yJE": {"n": "Depois do infarto ou da cirurgia do coração", "d": "As primeiras semanas em casa, o corte no peito, remédios, hábitos e a volta à rotina.", "v": "R$ 19,90", "img": "img/capa-depois-do-infarto-ou-da-cirurgia.jpg"},
+    "fEeRizI": {"n": "Pré-habilitação", "d": "Preparar o corpo nas semanas antes da cirurgia: caminhada, força, respiração e um plano semanal.", "v": "R$ 19,90", "img": "img/capa-pre-habilitacao.jpg"},
+    "DaBMVii": {"n": "Caminhada em casa: 12 semanas", "d": "Do primeiro passo aos 30 minutos, com o teste da fala, a Borg e um diário.", "v": "R$ 19,90", "img": "img/capa-caminhada-em-casa-12-semanas.jpg"},
+    "lX00BhJ": {"n": "Quando parar o exercício", "d": "O que o corpo avisa, o que fazer na hora, quando ligar 192 e cartões de bolso.", "v": "R$ 9,90", "img": "img/capa-quando-parar-o-exercicio.jpg"},
+    "d0NQ7sz": {"n": "Meus remédios e consultas", "d": "Letra grande: lista de remédios, calendário das doses e agenda de consultas.", "v": "R$ 14,90", "img": "img/capa-meus-remedios-e-consultas.jpg"},
+    "3bor1fH": {"n": "Mais fôlego depois dos 60", "d": "Caminhada, força, equilíbrio, respiração e um plano da semana para fazer com o fisioterapeuta. 15 páginas.", "v": "R$ 37", "img": "img/capa-mais-folego-depois-dos-60.jpg"},
+    "Xc1TcH1": {"n": "Escada, banho e compras sem perder o fôlego", "d": "As tarefas da casa com menos esforço e menos falta de ar.", "v": "R$ 19,90", "img": "img/capa-escada-banho-e-compras.jpg"},
+    "tzO6S5D": {"n": "Pernas fortes, menos quedas", "d": "Força e equilíbrio com cadeira, degrau e bancada, e a casa mais segura.", "v": "R$ 19,90", "img": "img/capa-pernas-fortes-menos-quedas.jpg"},
+    "R2GXLnh": {"n": "Diário do fôlego na maturidade: 30 dias", "d": "Caminhada, Borg, sono e quedas, com resumo do mês para a consulta.", "v": "R$ 14,90", "img": "img/capa-diario-folego-maturidade-30-dias.jpg"},
+    "6fglpob": {"n": "Para a família: ajudar sem fazer por ele", "d": "Como incentivar, deixar fazer, deixar a casa segura e quando ligar 192.", "v": "R$ 14,90", "img": "img/capa-para-a-familia-ajudar-sem-fazer.jpg"},
+    "9Zj7PAz": {"n": "Voltei para casa", "d": "As primeiras semanas depois da internação: o que esperar, levantar e andar, sono, comida, remédios e quando procurar ajuda. 15 páginas.", "v": "R$ 37", "img": "img/capa-voltei-para-casa.jpg"},
+    "rGxxUNg": {"n": "Depois da UTI", "d": "Corpo, memória e emoções depois da UTI, para você e a família.", "v": "R$ 19,90", "img": "img/capa-depois-da-uti.jpg"},
+    "ld9QhZ4": {"n": "De volta aos pés", "d": "Levantar, andar e ganhar força de novo, da cama à caminhada, em 8 etapas.", "v": "R$ 19,90", "img": "img/capa-de-volta-aos-pes.jpg"},
+    "L2avYxx": {"n": "Respirar melhor", "d": "Depois da pneumonia, da COVID ou da crise: exercícios de respiração e posições que aliviam.", "v": "R$ 19,90", "img": "img/capa-respirar-melhor.jpg"},
+    "Zetaz3o": {"n": "Depois da cirurgia do abdome ou do tórax", "d": "Respirar fundo, tossir abraçando o travesseiro, sair da cama e andar cedo.", "v": "R$ 19,90", "img": "img/capa-depois-da-cirurgia-abdome-torax.jpg"},
+    "OBf1T8Q": {"n": "Diário da recuperação: 30 dias", "d": "Caminhada, Borg, sono, apetite e ânimo, com resumo para a consulta de retorno.", "v": "R$ 14,90", "img": "img/capa-diario-da-recuperacao-30-dias.jpg"},
+    "68ZsFC2": {"n": "Cuidar de quem voltou do hospital", "d": "Para a família: ajudar a levantar sem se machucar, a pele, a casa segura e quando ligar 192.", "v": "R$ 14,90", "img": "img/capa-cuidar-de-quem-voltou-do-hospital.jpg"},
+    "PgFfnqZ": {"n": "AsmaKidsPRO", "d": "App com peak flow em semáforo, o plano de ação do médico na hora certa e jogos do sopro.", "v": "R$ 97", "img": "img/app-home.jpg"}
+  };
+
+  const O2 = [
+    ["Entender o oxigênio e os aparelhos", "LysAian", "K7790l3"],
+    ["Conseguir o oxigênio pelo SUS", "iH3RNc9", "LysAian"],
+    ["Sair de casa ou viajar com oxigênio", "y8xf4Cv", "LysAian"],
+    ["Medo de fogo ou de acidente", "fUZvYZl", "LysAian"],
+    ["Não saber ler os números do oxímetro", "UkmeHqc", "LysAian"],
+    ["Nariz machucado, cânula e limpeza", "n4OgUni", "LysAian"]
+  ];
+  // Cada situação: [o que mais atrapalha, material principal, também pode ajudar]
+  const NEC = {
+    asma: [
+      ["Não sei quando a asma está piorando", "PgFfnqZ", "liYL8uq"],
+      ["Quero entender a asma do meu filho", "liYL8uq", "PgFfnqZ"],
+      ["Organizar remédios e a rotina", "NlFapzo", "0OJOoQK"],
+      ["A criança não aceita a bombinha ou a máscara", "OrNU31a", "PgFfnqZ"]
+    ],
+    prematuro: [
+      ["Tudo é novo, não sei por onde começar", "pS6Gud9", "9Ges1bq"],
+      ["Medo dos números do oxímetro e dos alarmes", "9blUeG5", "pS6Gud9"],
+      ["Cateter, cilindro e concentrador", "sBnFBJe", "pS6Gud9"],
+      ["Brincar e ajudar no desenvolvimento", "XKozgZ5", "pS6Gud9"],
+      ["Ensinar avós e babás a ajudar", "PL7LnNi", "pS6Gud9"]
+    ],
+    dpoc: [
+      ["Quero entender a DPOC e viver melhor", "347imgm", "2qKPpog"],
+      ["Medo de faltar o ar e não saber o que fazer", "G1pxyGb", "uQmMuZQ"],
+      ["Perceber cedo quando vem uma crise", "uQmMuZQ", "G1pxyGb"],
+      ["Cansaço no banho, na escada e nas compras", "Xc1TcH1", "347imgm"],
+      ["Acompanhar como estou e contar na consulta", "2qKPpog", "347imgm"]
+    ],
+    outra: null,
+    coracao: [
+      ["Fazer exercício sem medo", "Kjon6rH", "lX00BhJ"],
+      ["Tive infarto ou operei o coração há pouco", "DvZ2yJE", "Kjon6rH"],
+      ["Vou operar e quero me preparar", "fEeRizI", "DvZ2yJE"],
+      ["Começar a caminhar", "DaBMVii", "lX00BhJ"],
+      ["Organizar remédios e consultas", "d0NQ7sz", "Kjon6rH"]
+    ],
+    idade: [
+      ["Ter mais disposição e fôlego", "3bor1fH", "R2GXLnh"],
+      ["Cansaço no banho, na escada e nas compras", "Xc1TcH1", "3bor1fH"],
+      ["Pernas fracas ou medo de cair", "tzO6S5D", "3bor1fH"],
+      ["A família não sabe como ajudar", "6fglpob", "3bor1fH"]
+    ],
+    alta: [
+      ["Não sei o que esperar em casa", "9Zj7PAz", "OBf1T8Q"],
+      ["Voltei da UTI e ainda não sou o mesmo", "rGxxUNg", "ld9QhZ4"],
+      ["Fraqueza para levantar e andar", "ld9QhZ4", "9Zj7PAz"],
+      ["Falta de ar depois de pneumonia ou COVID", "L2avYxx", "9Zj7PAz"],
+      ["Operei a barriga ou o tórax", "Zetaz3o", "9Zj7PAz"],
+      ["Como cuidar de quem voltou do hospital", "68ZsFC2", "9Zj7PAz"]
+    ]
+  };
+
+  const r = {}; // respostas, só na memória: nada vai para o endereço nem fica no aparelho
+  const $ = i => document.getElementById(i);
+  const tela = $("tela"), form = $("contato");
+  const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+
+  const PERG = [
+    { k: "para", t: "Para quem é o material?", ops: [["eu", "Para mim"], ["crianca", "Para o meu bebê ou criança"], ["adulto", "Para um adulto ou idoso de quem eu cuido"]] },
+    { k: "alerta", t: "Agora, neste momento, acontece algum destes sinais?", a: "Falta de ar muito forte ou bem pior que o de costume, dor no peito, lábios roxos, confusão ou muita sonolência.", ops: [["nao", "Não"], ["sim", "Sim, algum desses"]] },
+    { k: "cond", t: "Qual destas situações faz parte da rotina?", a: "Se tiver mais de uma, escolha a que mais incomoda hoje.",
+      ops: () => r.para === "crianca"
+        ? [["asma", "Asma"], ["prematuro", "Nasceu prematuro e usa oxigênio em casa"], ["outra", "Outra doença do pulmão"]]
+        : [["dpoc", "DPOC, enfisema ou bronquite crônica"], ["outra", "Fibrose, asma no adulto ou outra doença do pulmão"], ["coracao", "Doença do coração"], ["idade", "Menos fôlego com a idade"], ["alta", "Recuperação de internação ou cirurgia"]] },
+    { k: "o2", t: "Usa oxigênio em casa?", se: () => r.para !== "crianca" && (r.cond === "dpoc" || r.cond === "outra"), ops: [["sim", "Sim"], ["nao", "Não"]] },
+    { k: "nec", t: "O que mais atrapalha hoje?", se: () => !!necs(), ops: () => necs().map((n, i) => [String(i), n[0]]) },
+    { k: "fisio", t: "Tem acompanhamento com fisioterapeuta?", ops: [["sim", "Sim, tem agora"], ["ja", "Já teve, agora não"], ["nunca", "Nunca teve"]] }
+  ];
+  function necs() {
+    if (r.para !== "crianca" && r.o2 === "sim") return r.cond === "dpoc" ? O2.concat([NEC.dpoc[1], NEC.dpoc[3]]) : O2;
+    return NEC[r.cond] || null;
+  }
+  const ativas = () => PERG.filter(p => !p.se || p.se());
+  const escolha = () => { const n = necs(); return n && r.nec != null ? n[+r.nec] : null; };
+  let i = 0;
+
+  function mostrar(foco = true) {
+    const l = ativas(), total = l.length + 1;
+    $("passo").hidden = false; $("volta").style.visibility = i ? "visible" : "hidden";
+    $("conta").textContent = (i + 1) + " de " + total; $("barra").style.width = 100 * (i + 1) / total + "%";
+    form.hidden = i < l.length; tela.hidden = i >= l.length;
+    if (i >= l.length) { form.querySelector("h1").focus(); scrollTo(0, 0); return; }
+    const p = l[i], ops = el("div", "ops"), h = el("h1", "", p.t); h.tabIndex = -1;
+    (typeof p.ops === "function" ? p.ops() : p.ops).forEach(([v, t]) => {
+      const b = el("button", "op", t); b.type = "button"; b.setAttribute("aria-pressed", r[p.k] === v);
+      b.onclick = () => {
+        if (r[p.k] !== v) PERG.slice(PERG.indexOf(p) + 1).forEach(q => { if (q.k !== "alerta") delete r[q.k]; });
+        r[p.k] = v;
+        if (p.k === "alerta" && v === "sim") return alerta();
+        i++; mostrar();
+      };
+      ops.append(b);
+    });
+    tela.replaceChildren(...(i === 0 ? [el("p", "ajuda", "Responda a poucas perguntas e veja qual material combina com o seu dia a dia. Leva cerca de 1 minuto.")] : []), h, ...(p.a ? [el("p", "ajuda", p.a)] : []), ops);
+    if (foco) h.focus();
+    scrollTo(0, 0);
+  }
+  $("volta").onclick = () => { if (i) { i--; mostrar(); } };
+
+  function alerta() {
+    $("passo").hidden = true;
+    const c = el("div", "alerta"), h = el("h1", "", "Procure ajuda agora"), a = el("a", "btn", "Ligar 192 (SAMU)");
+    h.tabIndex = -1; a.href = "tel:192"; c.setAttribute("role", "alert");
+    c.append(h, el("p", "", "Esses sinais precisam de atendimento de emergência. Ligue 192 (SAMU) ou vá ao pronto-socorro mais próximo. Nenhum material substitui esse atendimento."), a);
+    const v = el("button", "link", "Marquei errado, voltar à pergunta"); v.type = "button"; v.onclick = () => { delete r.alerta; mostrar(); };
+    tela.replaceChildren(c, v); h.focus(); scrollTo(0, 0);
+  }
+
+  // UTM do anúncio: vai para o cadastro e para o link da Kiwify
+  const utm = {}; new URLSearchParams(location.search).forEach((v, k) => { if (/^utm_(source|medium|campaign|content|term)$/.test(k)) utm[k] = v.slice(0, 100); });
+  const comUtm = u => { const x = new URL(u); Object.entries(utm).forEach(([k, v]) => x.searchParams.set(k, v)); return x.href; };
+  document.querySelector(".marca").href = "./" + (Object.keys(utm).length ? "?" + new URLSearchParams(utm) : "");
+
+  function cartao(id, mini) {
+    const p = P[id], c = el("article", "prod" + (mini ? " mini" : "")), im = el("img"), d = el("div"), a = el("a", mini ? "" : "btn", mini ? "Ver por " + p.v : "Quero este material");
+    im.src = p.img; im.alt = ""; a.href = comUtm("https://pay.kiwify.com.br/" + id); a.target = "_blank"; a.rel = "noopener";
+    d.append(el("h2", "", p.n), el("p", "", p.d)); if (!mini) d.append(el("p", "preco", p.v)); d.append(a); c.append(im, d); return c;
+  }
+  function resultado(salvou) {
+    form.hidden = true; tela.hidden = false; $("passo").hidden = true;
+    const e = escolha(), out = [], h = el("h1", "", e ? "Para começar, sugerimos este material" : "Ainda não temos um material para essa situação"); h.tabIndex = -1;
+    out.push(h);
+    if (e) {
+      out.push(el("p", "ajuda", "Você contou: “" + e[0] + "”."), cartao(e[1]));
+      out.push(el("h2", "", "Também pode ajudar"), cartao(e[2], true));
+      if (r.cond === "outra") out.push(el("p", "nota", "Este material fala do oxigênio em casa. Ainda não temos um guia sobre a sua doença."));
+      if (e[1] === "PgFfnqZ" || e[2] === "PgFfnqZ") out.push(el("p", "nota", "O app AsmaKidsPRO é para crianças de 4 a 12 anos. O valor é por 12 meses."));
+    } else out.push(el("p", "", "Preferimos dizer isso a indicar algo que não serve. " + (salvou ? "Quando houver, avisamos você. " : "") + "Se quiser, conte o seu caso para a nossa equipe."));
+    if (r.fisio !== "sim") out.push(el("p", "nota", "Vale conversar com a sua equipe de saúde sobre fazer fisioterapia respiratória ou reabilitação. O material ajuda, mas não substitui esse acompanhamento."));
+    const z = el("a", "btn sec", "Tirar dúvida pelo WhatsApp"); z.target = "_blank"; z.rel = "noopener";
+    z.href = ZAP + encodeURIComponent("Olá! Respondi o questionário da FôlegoPRO" + (e ? " e vi a sugestão “" + P[e[1]].n + "”. Tenho uma dúvida:" : " e quero conversar sobre a minha situação."));
+    const t = el("a", "", "Ver todos os materiais"); t.href = document.querySelector(".marca").href;
+    out.push(z, t); tela.replaceChildren(...out); h.focus(); scrollTo(0, 0);
+  }
+
+  $("wpp").addEventListener("input", function () {
+    let d = this.value.replace(/\D/g, ""); if (d.length > 11 && d.startsWith("55")) d = d.slice(2); d = d.slice(0, 11);
+    this.value = d.length > 7 ? "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4) : d.length > 2 ? "(" + d.slice(0, 2) + ") " + d.slice(2) : d;
+  });
+  function erro(t, id) {
+    ["nome", "wpp", "email"].forEach(x => $(x).setAttribute("aria-invalid", x === id));
+    $("erro").textContent = t; $("erro").hidden = !t; if (id) $(id).focus();
+  }
+  $("pular").onclick = () => resultado(false);
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault(); erro("");
+    const nome = $("nome").value.trim(), email = $("email").value.trim(), w = $("wpp").value.replace(/\D/g, "");
+    if (nome.length < 2) return erro("Digite o seu nome.", "nome");
+    if (w.length < 10) return erro("Digite o WhatsApp com o DDD.", "wpp");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return erro("Confira o e-mail.", "email");
+    if (!$("ok").checked) return erro("Para deixar o contato, marque a primeira caixa. Se preferir, veja a sugestão sem deixar o contato.", "ok");
+    const e = escolha(), d = { material: "folego-interesse", nome, email, whatsapp: "+55" + w, consentimento: true, origem: "folego.respirepro.net/interesse", utm: Object.keys(utm).length ? utm : null };
+    // Respostas de saúde só seguem com a segunda autorização
+    if ($("oksaude").checked) d.respostas = { para: r.para, situacao: r.cond, oxigenio: r.o2 || null, dificuldade: e ? e[0] : null, fisioterapia: r.fisio, sugestao: e ? P[e[1]].n : null };
+    const b = $("enviar"); b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const x = await fetch(SUPA + "/rest/v1/rpc/lead_registrar", { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ d }) });
+      if (!x.ok) throw new Error(x.status);
+      resultado(true);
+    } catch (_) { erro("Não deu para enviar agora. Tente de novo ou veja a sugestão sem deixar o contato."); }
+    b.disabled = false; b.textContent = "Ver a minha sugestão";
+  });
+  mostrar(false);
+}
+</script>
+</body>
+</html>

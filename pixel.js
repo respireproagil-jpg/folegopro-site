@@ -7,7 +7,7 @@
 
   var utm = new URLSearchParams(location.search);
   Array.from(utm.keys()).forEach(function (k) { if (k.indexOf("utm_") !== 0) utm.delete(k); });
-  if (utm.toString()) document.querySelectorAll('a[href*="pay.kiwify.com.br"], a[href="./"], a[href="asmakidspro.html"]').forEach(function (a) {
+  if (utm.toString()) document.querySelectorAll('a[href*="pay.kiwify.com.br"], a[href="./"], a[href="asmakidspro.html"], a[href="interesse.html"]').forEach(function (a) {
     var u = new URL(a.href); utm.forEach(function (v, k) { u.searchParams.set(k, v); }); a.href = u.href;
   });
 
